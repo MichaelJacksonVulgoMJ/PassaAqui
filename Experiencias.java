@@ -1,8 +1,8 @@
 public class Experiencias extends Alocacoes{
     private double tempoTotal;
 
-    public Experiencias(int valor, String descricao, String endereco, int avaliacoes, double notas, double tempoTotal){
-        super(valor, descricao, endereco, avaliacoes, notas);
+    public Experiencias(int valor, String descricao, String cidade, String estado, String pais, String numero, String bairro, String rua, int avaliacoes, double notas,  double tempoTotal){
+        super(valor, descricao, cidade, estado, pais, numero, bairro, rua, avaliacoes, notas);
         this.tempoTotal = tempoTotal;
     }
 

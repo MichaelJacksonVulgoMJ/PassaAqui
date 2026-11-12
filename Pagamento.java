@@ -1,11 +1,14 @@
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class Pagamento {
     private int id;
     private double valor;
-    private String dataPagamento;
+    private LocalDateTime dataPagamento;
     private String metodo;
     private String status;
 
-    public Pagamento(int id, double valor, String dataPagamento, String metodo, String status){
+    public Pagamento(int id, double valor, LocalDateTime dataPagamento, String metodo, String status){
         this.id=id;
         this.valor=valor;
         this.dataPagamento=dataPagamento;
