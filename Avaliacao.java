@@ -3,7 +3,7 @@ public class Avaliacao {
     private String comentario;
 
 
-    public Avaliacao(int nota, String comentario) {
+    public Avaliacao(double nota, String comentario) {
         this.nota = nota;
         this.comentario = comentario;
     }
