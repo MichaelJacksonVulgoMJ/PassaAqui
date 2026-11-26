@@ -13,14 +13,14 @@ public class Main {
         //Cadastro de alocacoes
         listaDeAlocacoes.addAloc(new Alocacoes(1000, "Casa com piscina perto da praia", "João Pessoa", "PB", "Brasil", "123", "Tambau", "Av. Negrao de lima", 12, 4.5));
 
-        listaDeAlocacoes.addAloc(new Experiencias(120, "Passeio de buggy pelas dunas", "Natal", "RN", "Brasil","S/N", "Ponta Negra", "Praia de Genipabu", 30, 4.9, 3.5));
+        listaDeAlocacoes.addAloc(new Experiencias(120, "Passeio de buggy pelas dunas", "Natal", "RN", "Brasil","S/N", "Ponta Negra", "Praia de Genipabu", 30, 4.9, 210));
         
-        listaDeAlocacoes.addAloc(new Servicos(80, "Cafe da manha no quarto", "Campina Grande", "PB", "Brasil","45", "Centro", "Rua Maciel Pinheiro", 8, 4.5, 1.0));
+        listaDeAlocacoes.addAloc(new Servicos(80, "Cafe da manha no quarto", "Campina Grande", "PB", "Brasil","45", "Centro", "Rua Maciel Pinheiro", 8, 4.5, 60));
         
         int opcao;
         do { //Laco que faz o codigo rodar ate que a opcao seja 0, que significa sair do programa
             System.out.println("\n===== PassaAqui =====");
-            System.out.println("1 - Cadastrar alojamento");
+            System.out.println("1 - Cadastrar alocacao");
             System.out.println("2 - Listar alocacoes");
             System.out.println("3 - Simular pagamento");
             System.out.println("0 - Sair");
@@ -50,7 +50,6 @@ public class Main {
     }
 
 
-
     private static void cadastrarAlojamento(Scanner sc, ListasAlocacoes lista) { //Funcao que cadastra um alojamento, pedindo os dados do usuario e adicionando na lista de alocacoes
         System.out.print("Valor da diaria: ");
         int valor = lerInt(sc);
@@ -68,16 +67,26 @@ public class Main {
         String numero = sc.nextLine();
         System.out.print("Bairro: ");
         String bairro = sc.nextLine();
-        System.out.print("Quantidade de quartos: ");
-        int quartos = lerInt(sc);
-        System.out.print("Tamanho (m2): ");
-        int tamanho = lerInt(sc);
-        System.out.print("Tipo (casa, apartamento...): ");
+        System.out.print("Tipo (s para servicos, a para alojamento ou e para experiencias): ");
         String tipo = sc.nextLine();
 
-
-        lista.addAloc(new Alojamento(valor, descricao, cidade, estado, pais, numero, bairro, rua, 0, 0.0, quartos, tamanho, tipo)); //Adiciona o alojamento na lista de alocacoes, ja comeca com nota zero e zero avaliacoes, pois ainda nao foi avaliado por ninguem
+        if (tipo=="a"){
+            System.out.print("Quantidade de quartos: ");
+            int quartos = lerInt(sc);
+            System.out.print("Tamanho(m2): ");
+            int tamanho = lerInt(sc);
+            lista.addAloc(new Alojamento(valor, descricao, cidade, estado, pais, numero, bairro, rua, 0, 0.0, quartos, tamanho)); //Adiciona o alojamento na lista de alocacoes, ja comeca com nota zero e zero avaliacoes, pois ainda nao foi avaliado por ninguem
+        } else if (tipo=="s"){
+            System.out.print("Tempo total(Em minutos): ");
+            int tempoReal = lerInt(sc);
+            lista.addAloc(new Servicos(valor, descricao, cidade, estado, pais, numero, bairro, rua, 0, 0.0, tempoReal)); //Adiciona o alojamento na lista de alocacoes, ja comeca com nota zero e zero avaliacoes, pois ainda nao foi avaliado por ninguem
+        } else {
+            System.out.print("Tempo total(Em minutos): ");
+            int tempoReal = lerInt(sc);
+            lista.addAloc(new Servicos(valor, descricao, cidade, estado, pais, numero, bairro, rua, 0, 0.0, tempoReal)); //Adiciona o alojamento na lista de alocacoes, ja comeca com nota zero e zero avaliacoes, pois ainda nao foi avaliado por ninguem
+        }
     }
+
     private static int lerInt(Scanner sc) { //Funcao que le um numero inteiro do teclado, caso o usuario digite algo que nao seja um numero, pede para digitar novamente
     while (true) {
         try {
@@ -86,7 +95,8 @@ public class Main {
             System.out.print("Digite um numero valido: ");
         }
     }
-}
+
+    }
 }
 
 
